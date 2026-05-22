@@ -1,0 +1,75 @@
+image: node:20-bullseye
+
+stages:
+  - deploy
+
+deploy_production:
+  stage: deploy
+  only:
+    - main
+
+  before_script:
+    # Instalar ssh si no está presente
+    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+
+    # Preparar SSH con la clave privada en archivo temporal
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > /tmp/deploy_key
+    - chmod 600 /tmp/deploy_key
+    - ssh-add /tmp/deploy_key
+
+    # DEBUG: ver qué clave está usando el CI
+    - ssh-keygen -y -f /tmp/deploy_key
+
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+
+    # Añadir servidor a known_hosts para evitar prompt
+    - ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
+
+  script:
+    - ssh $SERVER_USER@$SERVER_IP "set -e &&
+        cd /var/www/diabolo_daw &&
+
+        echo 'Marcando directorio como seguro para git...' &&
+        git config --global --add safe.directory /var/www/diabolo_daw &&
+
+        echo 'Actualizando repositorio...' &&
+        git fetch origin main &&
+        git reset --hard origin/main &&
+        git clean -fd &&
+
+                
+        echo 'Limpiando cache Laravel...' &&
+      	php artisan optimize:clear &&
+      	rm -f bootstrap/cache/*.php &&
+      	rm -rf storage/framework/views/* &&
+
+        echo 'Instalando dependencias PHP...' &&
+        composer install --no-dev --optimize-autoloader &&
+
+        echo 'Preparando public/build para build de Vite...' &&
+        rm -rf public/build &&
+
+        echo 'Instalando dependencias JS y ejecutando build...' &&
+        npm install &&
+        
+        echo 'Ejecutando build de Vite...' &&
+        npm run build &&
+        ls -l public/build &&
+
+        sudo chown -R deploy-laravel:www-data public/build &&
+        sudo chmod -R 775 public/build &&
+        
+        echo 'Configurando permisos correctos para Laravel...' &&
+        sudo chmod -R 775 storage bootstrap/cache &&
+
+        echo 'Ejecutando migraciones...' &&
+        php artisan migrate --force &&
+
+        echo 'Cacheando configuración, rutas y vistas...' &&
+        php artisan config:cache &&
+        php artisan route:cache &&
+        php artisan view:cache &&
+
+        echo 'Deploy completado correctamente.'"

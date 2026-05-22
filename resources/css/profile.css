@@ -1,0 +1,112 @@
+/* Bootstrap */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import "tailwindcss";
+
+
+/* Fuente Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+/* Fuente personalizada CategoriesElegant */
+@font-face {
+    font-family: 'CategoriesElegant';
+    src: url('../fonts/categories-elegant-demo.otf') format('opentype'),
+         url('../fonts/categories-elegant-demo.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/*COLORES
+VERDE #CDE953
+NEGRO #000000
+BEIGE #F2F0DC
+*/
+:root {
+    --verde: #CDE953;
+    --negro: #000000;
+    --beige: #F2F0DC;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--beige);
+    color: var(--negro);
+}
+/* Uso de la fuente en body */
+* {
+    margin: 0px;
+    box-sizing: 0px;
+    padding: 0px;
+}
+
+
+/* Utilidades */
+.bg-verde { background-color: var(--verde); }
+.text-verde { color: var(--verde); }
+.bg-negro { background-color: var(--negro); }
+
+   
+
+.logo-container{
+position: relative;
+display: inline-block;
+}
+
+.card-body {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--negro);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(205, 233, 83, 0.2);
+}
+.navbar-brand {
+    font-weight: 900;
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+}
+svg {
+  width: 30px;
+  height: 30px;
+}
+
+.post-img {
+    width: 350px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.user-profile {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.admin-post > .card-body {
+    background-color: #CDE953 !important;
+    overflow: hidden;
+}
+
+
+.comments-post {
+    display: none;
+}
+
+.comments-post.show {
+    display: block;
+}
+
+.icon-comment {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+

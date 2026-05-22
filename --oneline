@@ -1,0 +1,56 @@
+[33ma2ca31f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature-favoritos-mejora[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m Merge branch 'update-profile' into 'main'
+[33m5cdc523[m apt-profile
+[33me5b2c00[m Merge branch 'filtros' into 'main'
+[33mff844ca[m filtros
+[33m5d9ec74[m Merge branch 'favoritos' into 'main'
+[33maf29dad[m destroy content
+[33m6c5081f[m[33m ([m[1;31morigin/17-eliminar-peliculas[m[33m)[m src
+[33m64d1921[m Merge branch 'prueba' into 'main'
+[33mba612cd[m Merge branch 'main' into 'prueba'
+[33me1136c3[m add content
+[33mf984a0a[m Merge branch '14-panel-preferencias' into 'main'
+[33m69c9221[m preferences
+[33mc0c7e8b[m Merge branch 'panelAdmin' into 'main'
+[33m1ce8583[m Merge branch 'main' into 'panelAdmin'
+[33mc9c756f[m panel
+[33m49b330f[m[33m ([m[1;31morigin/13-panel-preferencias[m[33m)[m readme
+[33m1da3cce[m Merge branch '11-categorias-preferencias' into 'main'
+[33m55f91c4[m add content
+[33m54d4c46[m preferences
+[33m099546a[m pruebas
+[33m1b86ece[m Merge branch '10-seeders' into 'main'
+[33m134c44c[m sadsjak
+[33m5a2a626[m users
+[33m46ae797[m arreglos minimos
+[33m580c2fd[m Merge branch 'models-kang' into 'main'
+[33m0a6dda3[m Merge branch '8-modelos' into 'main'
+[33m64e5d64[m modelos
+[33m3ce3089[m Models
+[33m71f92eb[m fresh migrations
+[33m9559b40[m Merge branch 'migrations-kang' into 'main'
+[33m22be262[m Merge branch '7-migrations-nuria' into 'main'
+[33mc2bd667[m migationsNuria
+[33m118590b[m migrations
+[33m27bb60d[m content
+[33md6ec720[m Merge branch 'migrations' into 'main'
+[33m665679b[m migrate
+[33m08680bd[m migrations
+[33m2cb3b1c[m Merge branch 'profile' into 'main'
+[33mc4eebc0[m profile
+[33mea9260c[m profile
+[33m3c1088f[m nuevo
+[33mc94c48d[m arreglos munioms
+[33m799269b[m upt
+[33m1acb49f[m merge conflict resolve
+[33mc79ef56[m conflict resolve
+[33m7d16fec[m[33m ([m[1;31morigin/vista-home[m[33m)[m home
+[33mf66bdb0[m arreglos
+[33mdb583a5[m Merge branch 'vista-login-register' into 'main'
+[33m251daaa[m Login - Register
+[33m3763c4a[m Merge branch 'diagrama-de-bbdd'
+[33mc97224b[m[33m ([m[1;31morigin/diagrama-de-bbdd[m[33m)[m arreglos
+[33m4da93a2[m casos de uso
+[33mf0c8e09[m Merge branch 'diagrama-de-bbdd' into 'main'
+[33m0e24bbe[m Diagrama BBDD
+[33m8ef978a[m Laravel
+[33m6b39580[m Initial commit
