@@ -1,6 +1,6 @@
 # DAW – Backend y Frontend Web
 
-## Descripción23
+## Descripción
 
 Este repositorio corresponde exclusivamente al desarrollo del perfil DAW (Desarrollo de Aplicaciones Web) dentro del proyecto interdisciplinar.
 
